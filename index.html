@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rei da Boiada — Associação Folclórica Bumba Meu Boi</title>
+  <style>
+    :root {
+      --vermelho: #9e1b1b;
+      --vermelho-escuro: #6e1010;
+      --dourado: #d99b16;
+      --dourado-claro: #f7e7b4;
+      --fundo: #faf8f5;
+      --branco: #ffffff;
+      --texto: #222222;
+      --cinza: #5c5c5c;
+      --borda: #e5dfd5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--fundo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--vermelho-escuro), var(--vermelho));
+      color: var(--branco);
+      border-bottom: 4px solid var(--dourado);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 800; font-size: 1.15rem; color: var(--branco); text-decoration: none; }
+    .brand span { color: var(--dourado); }
+
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a { color: var(--branco); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+    nav a:hover { color: var(--dourado); }
+
+    .hero {
+      background: linear-gradient(rgba(55, 8, 8, 0.84), rgba(55, 8, 8, 0.92)), url("https://drive.google.com/thumbnail?id=1tGNsBnmV1VlqoBEsz2hhYfugOurXTAQH&sz=w1200") center/cover no-repeat;
+      color: var(--branco);
+      padding: 76px 0;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(217, 155, 22, 0.18);
+      border: 1px solid var(--dourado);
+      color: var(--dourado-claro);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2; margin-bottom: 14px; }
+    .hero p { max-width: 720px; margin: 0 auto 28px; color: #f1ece4; font-size: 1.05rem; }
+
+    .btn-group { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    .btn-primario { background-color: var(--dourado); color: #1a1200; }
+    .btn-secundario { border: 1px solid var(--branco); color: var(--branco); }
+
+    section { padding: 64px 0; }
+    .section-header { margin-bottom: 28px; }
+    .section-header h2 { font-size: 1.8rem; color: var(--vermelho-escuro); margin-bottom: 6px; }
+    .section-header p { color: var(--cinza); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+
+    .card {
+      background-color: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-body { padding: 22px; }
+    .card h3 { color: var(--vermelho); margin-bottom: 10px; font-size: 1.15rem; }
+
+    .thumb {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background-color: #e6dfd5;
+    }
+
+    .thumb-topo { object-position: top center; }
+
+    .info-lista { list-style: none; }
+    .info-lista li { padding: 6px 0; border-bottom: 1px solid #f0ece4; font-size: 0.95rem; }
+    .info-lista li:last-child { border-bottom: none; }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .galeria-item {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .galeria-legenda {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--texto);
+    }
+
+    .galeria-legenda small {
+      display: block;
+      color: var(--cinza);
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+
+    .doc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-left: 5px solid var(--vermelho);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .doc-link { color: var(--vermelho); font-weight: 600; text-decoration: none; font-size: 0.9rem; }
+
+    footer {
+      background-color: #1c1715;
+      color: #d8d2c7;
+      padding: 36px 0;
+      font-size: 0.9rem;
+      border-top: 4px solid var(--dourado);
+      text-align: center;
+    }
+
+    footer strong { color: var(--dourado); }
+
+    .cnpj-destaque {
+      display: inline-block;
+      background-color: rgba(217, 155, 22, 0.15);
+      border: 1px solid var(--dourado);
+      color: var(--dourado-claro);
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio">REI DA <span>BOIADA</span></a>
+      <nav>
+        <a href="#sobre">A Associação</a>
+        <a href="#trabalhos">Trabalhos</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#transparencia">Transparência</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="badge">Parnaíba — Piauí • Tradição &amp; Cultura</div>
+      <h1>Associação Folclórica Bumba Meu Boi Rei da Boiada</h1>
+      <p>
+        Preservando a cultura popular, as tradições do Bumba Meu Boi e as artes cênicas,
+        com gestão aberta, responsabilidade social e transparência pública.
+      </p>
+      <div class="btn-group">
+        <a class="btn btn-primario" href="#transparencia">Portal da Transparência</a>
+        <a class="btn btn-secundario" href="#galeria">Ver Galeria</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="container">
+      <div class="section-header">
+        <h2>Quem Somos</h2>
+        <p>Dados institucionais e atuação cultural da entidade.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <img class="thumb thumb-topo" src="https://drive.google.com/thumbnail?id=1WurFsE5YvH_wbFgJ-OIRKhiJC2EfkTE_&sz=w1200" alt="Integrantes da Associação Rei da Boiada" />
+          <div class="card-body">
+            <h3>História e Missão</h3>
+            <p>
+              Constituída em 24 de maio de 2023 em Parnaíba (PI), a Associação Folclórica Bumba Meu Boi
+              Rei da Boiada atua na valorização da cultura popular, na realização de espetáculos e na
+              formação e integração comunitária por meio das artes cênicas.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>Cadastro Oficial</h3>
+            <ul class="info-lista">
+              <li><strong>Razão Social:</strong> Associação Folclórica Bumba Meu Boi Rei da Boiada</li>
+              <li><strong>Nome Fantasia:</strong> Rei da Boiada</li>
+              <li><strong>Natureza Jurídica:</strong> 399-9 — Associação Privada</li>
+              <li><strong>Situação Cadastral:</strong> Ativa (desde 24/05/2023)</li>
+              <li><strong>Atividade Principal:</strong> 90.01-9-99 — Artes cênicas e espetáculos</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trabalhos" style="background-color: #f3efe8;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Trabalhos e Ações Culturais</h2>
+        <p>Projetos, apresentações e atividades realizadas pela associação.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <img class="thumb thumb-topo" src="https://drive.google.com/thumbnail?id=1llNzgAdy3IFzIix4o-RoW3TaGb412zwH&sz=w1200" alt="Percussão e brincantes em apresentação" />
+          <div class="card-body">
+            <h3>Apresentações e Cortesjos</h3>
+            <p>Participação em festas populares, eventos culturais e apresentações no litoral piauiense.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="thumb thumb-topo" src="https://drive.google.com/thumbnail?id=1aUpCoDFYl6XP3ScEDeC-cDUu0lbg9cZm&sz=w1200" alt="Detalhe de indumentária e chapéu bordado" />
+          <div class="card-body">
+            <h3>Figurinos e Tradição</h3>
+            <p>Produção artesanal de adereços, bordados e indumentárias que mantêm a identidade do grupo.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="thumb" src="https://drive.google.com/thumbnail?id=1s3pLq4lqxIMSSciBshcSlV4xWLJ0ktLI&sz=w1200" alt="Vista aérea do público em apresentação noturna" />
+          <div class="card-body">
+            <h3>Alcance Comunitário</h3>
+            <p>Execução de projetos culturais e apresentações abertas ao público em parceria com a comunidade.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="container">
+      <div class="section-header">
+        <h2>Galeria</h2>
+        <p>Registros de apresentações, cortejo e equipe.</p>
+      </div>
+
+      <div class="galeria-grid">
+        <div class="galeria-item">
+          <img class="thumb thumb-topo" src="https://drive.google.com/thumbnail?id=1tGNsBnmV1VlqoBEsz2hhYfugOurXTAQH&sz=w1200" alt="Boi ornamentado do Rei da Boiada" />
+          <div class="galeria-legenda">Boi Rei da Boiada<small>Apresentação cultural</small></div>
+        </div>
+
+        <div class="galeria-item">
+          <img class="thumb thumb-topo" src="https://drive.google.com/thumbnail?id=1kLN38KOjwDoZr9-XwD-70F-x176ZfOt1&sz=w1200" alt="Cortejo ao entardecer com identidade do grupo" />
+          <div class="galeria-legenda">Cortejo ao entardecer<small>Registro de rua</small></div>
+        </div>
+
+        <div class="galeria-item">
+          <img class="thumb thumb-topo" src="https://drive.google.com/thumbnail?id=1WurFsE5YvH_wbFgJ-OIRKhiJC2EfkTE_&sz=w1200" alt="Equipe reunida no palco" />
+          <div class="galeria-legenda">Equipe e brincantes<small>Bastidores e organização</small></div>
+        </div>
+
+        <div class="galeria-item">
+          <img class="thumb thumb-topo" src="https://drive.google.com/thumbnail?id=1aUpCoDFYl6XP3ScEDeC-cDUu0lbg9cZm&sz=w1200" alt="Detalhe de indumentária" />
+          <div class="galeria-legenda">Detalhes da indumentária<small>Foto: Helder Fontenele</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="transparencia" style="background-color: #f3efe8;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Portal da Transparência</h2>
+        <p>Documentos institucionais e prestações de contas disponíveis para consulta pública.</p>
+      </div>
+
+      <div class="doc-item">
+        <div>
+          <strong>Comprovante de Inscrição e Situação Cadastral (CNPJ)</strong>
+          <small>Situação Ativa</small>
+        </div>
+        <a class="doc-link" href="#" onclick="alert('Substitua o # pelo link do PDF.'); return false;">Abrir PDF</a>
+      </div>
+
+      <div class="doc-item">
+        <div>
+          <strong>Estatuto Social da Associação</strong>
+          <small>Normas, finalidades e organização interna</small>
+        </div>
+        <a class="doc-link" href="#" onclick="alert('Substitua o # pelo link do PDF.'); return false;">Abrir PDF</a>
+      </div>
+
+      <div class="doc-item">
+        <div>
+          <strong>Ata de Eleição e Posse da Diretoria Atual</strong>
+          <small>Representação legal e mandato vigente</small>
+        </div>
+        <a class="doc-link" href="#" onclick="alert('Substitua o # pelo link do PDF.'); return false;">Abrir PDF</a>
+      </div>
+
+      <div class="doc-item">
+        <div>
+          <strong>Relatórios de Atividades e Prestação de Contas</strong>
+          <small>Demonstrativos de projetos, eventos e recursos</small>
+        </div>
+        <a class="doc-link" href="#" onclick="alert('Substitua o # pelo link do PDF.'); return false;">Abrir PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="container">
+      <div class="section-header">
+        <h2>Sede e Contato</h2>
+        <p>Canais oficiais para convites, parcerias e informações.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <ul class="info-lista">
+            <li><strong>Endereço:</strong> Rua Boieiro João Peinha, nº 34, São Judas Tadeu — CEP 64.206-090, Parnaíba/PI</li>
+            <li><strong>Telefone / WhatsApp:</strong> (86) 9455-3109</li>
+            <li><strong>E-mail:</strong> JMRJR@HOTMAIL.COM</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>Associação Folclórica Bumba Meu Boi Rei da Boiada</strong></p>
+      <div class="cnpj-destaque">CNPJ: 51.568.579/0001-24</div>
+      <p style="margin-top: 12px; font-size: 0.85rem; color: #b0a99f;">
+        Rua Boieiro João Peinha, nº 34, São Judas Tadeu — CEP 64.206-090, Parnaíba/PI
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
